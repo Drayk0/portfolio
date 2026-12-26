@@ -26,7 +26,7 @@ h3 small { font-size: 15px; font-weight: 400; color: var(--soft); letter-spacing
 .shelf a { display: block; text-align: center; font-size: 15px; font-weight: 500; text-decoration: none }
 .shelf img { width: 100%; max-width: 132px; margin: 0 auto 10px; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
 @media (hover: hover) { .shelf a:hover img { transform: translateY(-6px) } }
-section { scroll-margin-top: 24px }
+section { scroll-margin-top: 24px; outline: 0 }
 .wide { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin-top: 96px }
 .flip .text { order: 1 }
 .flip { grid-template-columns: 7fr 4fr }
