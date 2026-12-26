@@ -71,3 +71,5 @@ footer { display: flex; justify-content: space-between; margin-top: 112px; paddi
   .group, footer { margin-top: 80px }
 }
 @media (max-width: 360px) { nav a { display: none } } /* le nom mène déjà à GitHub */
+.legal { max-width: 640px; padding-bottom: 64px }
+.legal h2 { margin: 32px 0 6px; font-size: 20px }
