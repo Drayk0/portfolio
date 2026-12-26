@@ -92,6 +92,9 @@
 <footer>© 2026 Drayk0 <a href="https://github.com/Drayk0">GitHub</a></footer>
 <script>
 // Descend jusqu'à l'appli sans ajouter de # à l'adresse.
+const clean = () => location.hash && history.replaceState(null, '', location.pathname + location.search)
+addEventListener('load', () => setTimeout(clean)) // une fois la page descendue au bon endroit
+addEventListener('hashchange', clean)
 document.querySelector('.shelf').onclick = e => {
   const a = e.target.closest('a')
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
