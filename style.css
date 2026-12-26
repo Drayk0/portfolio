@@ -1,0 +1,73 @@
+@font-face { font-family: Onest; src: url(onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root { --bg: #f3f4f6; --panel: #e4e7eb; --ink: #181c22; --soft: #59626e; --line: #d3d8de }
+@media (prefers-color-scheme: dark) { :root { --bg: #14171b; --panel: #1f242a; --ink: #eef0f3; --soft: #a0a9b4; --line: #2e353d } }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+/* La page contient les deux langues ; on cache celle qui n'est pas choisie. */
+html[lang=fr] body [lang=en], html[lang=en] body [lang=fr] { display: none }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.5 Onest, system-ui, sans-serif; max-width: 1200px; margin: auto; padding: 0 32px }
+img { display: block; max-width: 100%; height: auto }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px }
+header, nav, .me, .go { display: flex; align-items: center }
+header { justify-content: space-between; padding: 24px 0 }
+nav { gap: 24px; font-size: 15px }
+nav a, nav button { font: inherit; color: var(--soft); background: none; border: 0; padding: 12px 0; text-decoration: none; cursor: pointer }
+nav a:hover, nav button:hover { color: var(--ink) }
+.me { gap: 10px; font-weight: 600; text-decoration: none }
+.me img { border-radius: 50% }
+.me span { font-weight: 400; color: var(--soft) }
+h1 { font-size: clamp(34px, 5.4vw, 64px); line-height: 1.06; letter-spacing: -.03em; font-weight: 650; max-width: 15em; padding: 72px 0 56px; text-wrap: balance }
+h2 { font-size: 34px; line-height: 1.15; letter-spacing: -.02em; font-weight: 650 }
+h3 { font-size: 21px; letter-spacing: -.01em; font-weight: 650; margin-top: 20px }
+h3 small { font-size: 15px; font-weight: 400; color: var(--soft); letter-spacing: 0; margin-left: 6px }
+.shelf { list-style: none; padding: 0 0 40px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; border-bottom: 1px solid var(--line) }
+.shelf a { display: block; text-align: center; font-size: 15px; font-weight: 500; text-decoration: none }
+.shelf img { width: 100%; max-width: 132px; margin: 0 auto 10px; transition: transform .25s cubic-bezier(.2, .8, .2, 1) }
+@media (hover: hover) { .shelf a:hover img { transform: translateY(-6px) } }
+section { scroll-margin-top: 24px }
+.wide { display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; margin-top: 96px }
+.flip .text { order: 1 }
+.flip { grid-template-columns: 7fr 4fr }
+.text p { color: var(--soft); margin-top: 14px; text-wrap: pretty }
+.shot { background: var(--panel); border-radius: 20px; overflow: clip }
+.wide .shot { padding: 40px 0 0 40px }
+.wide .shot img { border-radius: 10px 0 0 0; max-width: none; width: 100% }
+.wide .night { background: #0b1220 url(img/nuit.webp) center 60% / cover; padding: 48px 0 0; height: 520px }
+.wide .night img { width: 290px; margin: auto; border-radius: 34px 34px 0 0 }
+.go { gap: 20px; font-size: 15px }
+.text .go { margin-top: 26px }
+.btn { background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 10px; font-weight: 550; text-decoration: none; transition: opacity .15s }
+.btn:hover { opacity: .85 }
+.btn:active { opacity: .7 }
+.soon { color: var(--soft) }
+.group { margin-top: 112px; padding-top: 40px; border-top: 1px solid var(--line) }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px }
+.three .shot { height: 230px }
+.three .shot img { width: 100%; height: 100%; object-fit: cover }
+#drawer .shot img { object-position: 0 0 }
+#lidproof .shot { background: linear-gradient(#333842 20%, #333842 80%) }
+#lidproof .shot img { object-fit: contain }
+#glide .shot { padding: 24px 24px 0 }
+#glide .shot img { height: auto; border-radius: 10px }
+.three p { color: var(--soft); margin-top: 4px }
+.three .go { margin-top: 18px }
+footer { display: flex; justify-content: space-between; margin-top: 112px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px }
+.btn { color: var(--bg) }
+@media (max-width: 820px) {
+  body { padding: 0 20px }
+  h1 { padding: 40px 0 36px }
+  h2 { font-size: 28px }
+  .shelf { grid-template-columns: repeat(3, 1fr); gap: 24px 16px }
+  .shelf img { max-width: 84px }
+  .wide, .flip, .three { grid-template-columns: 1fr; gap: 28px }
+  .wide { margin-top: 72px }
+  .flip .text { order: 0 }
+  .three { gap: 48px }
+  .wide .shot { padding: 24px 0 0 24px }
+  .wide .night { height: 420px; padding: 36px 0 0 }
+  .wide .night img { width: 240px }
+  .group, footer { margin-top: 80px }
+}
+@media (max-width: 360px) { nav a { display: none } } /* le nom mène déjà à GitHub */
